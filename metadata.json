@@ -1,0 +1,6 @@
+{
+  "name": "Flax Smart Classroom",
+  "description": "Sistema de control y monitoreo inteligente para dispositivos de aulas de clase, inspirado en el Flax Smart Switch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

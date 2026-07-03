@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flax Smart Classroom</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-[#07111f] text-white min-h-screen font-sans antialiased overflow-x-hidden selection:bg-[#00cfff]/30 selection:text-white relative">
+    
+    <!-- Background blur spots -->
+    <div class="absolute top-0 right-0 w-[45vw] h-[45vw] bg-[#00cfff]/5 rounded-full blur-[140px] pointer-events-none z-0"></div>
+    <div class="absolute bottom-10 left-10 w-[35vw] h-[35vw] bg-[#0284c7]/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <div id="root" class="relative z-10 min-h-screen flex flex-col justify-between">
+      
+      <!-- LOGIN SCREEN (Visible by default) -->
+      <div id="login-screen" class="min-h-screen flex flex-col justify-center items-center px-4 relative">
+        <div class="w-full max-w-md">
+          
+          <!-- Logo Header -->
+          <div class="text-center mb-8 flex flex-col items-center">
+            <!-- Custom interactive eye -->
+            <div id="login-eye" class="w-24 h-12 bg-white rounded-full relative overflow-hidden border-[4px] border-[#00cfff] shadow-[0_0_20px_rgba(0,207,255,0.4)] transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,207,255,0.8)] cursor-pointer">
+              <!-- Eye lids for blink -->
+              <div id="login-eyelid-top" class="absolute top-0 left-0 w-full h-0 bg-[#07111f] z-20 transition-all duration-150 origin-top border-b border-[#00cfff]/20"></div>
+              <div id="login-eyelid-bottom" class="absolute bottom-0 left-0 w-full h-0 bg-[#07111f] z-20 transition-all duration-150 origin-bottom border-t border-[#00cfff]/20"></div>
+              
+              <!-- Iris & Pupil -->
+              <div id="login-iris" class="w-8 h-8 rounded-full bg-[radial-gradient(circle,_#7dd3fc,_#0284c7)] absolute top-1 left-7 flex items-center justify-center transition-all duration-100">
+                <div class="w-4 h-4 rounded-full bg-black"></div>
+              </div>
+            </div>
+            
+            <h1 class="text-4xl font-extrabold text-[#00cfff] tracking-tight mt-4">Flax</h1>
+            <p class="text-[#7dd3fc] text-xs mt-1 font-mono uppercase tracking-widest">Smart Classroom Hub</p>
+            <p class="text-gray-400 text-sm mt-2 max-w-xs">
+              Inicia sesión para controlar y monitorear los dispositivos conectados de tus aulas.
+            </p>
+          </div>
+
+          <!-- Login Card -->
+          <div class="bg-[#0f172a] rounded-3xl p-8 border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.5)] relative overflow-hidden backdrop-blur-md">
+            <!-- Top brand glow line -->
+            <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#00cfff] to-[#0284c7]"></div>
+
+            <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#00cfff]"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Acceso de Invitado
+            </h2>
+
+            <p class="text-gray-400 text-xs leading-relaxed mb-6">
+              Ingresa al centro de control como invitado de Flax. Tendrás acceso completo al monitoreo de energía y control de dispositivos inteligentes.
+            </p>
+
+            <div class="space-y-4 mb-6">
+              <div class="flex items-start gap-2.5 text-xs text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00cfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Acceso instantáneo sin credenciales</span>
+              </div>
+              <div class="flex items-start gap-2.5 text-xs text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00cfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Control en tiempo real de equipos IoT</span>
+              </div>
+              <div class="flex items-start gap-2.5 text-xs text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00cfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Sincronización mediante Flax Mesh Network</span>
+              </div>
+            </div>
+
+            <button
+              id="guest-login-btn"
+              class="w-full bg-[#00cfff] text-[#07111f] font-bold py-4 px-6 rounded-2xl transition-all duration-300 hover:bg-[#00b0d9] active:scale-[0.98] flex items-center justify-center gap-2.5 shadow-[0_4px_15px_rgba(0,207,255,0.3)] cursor-pointer text-sm"
+            >
+              <span>Ingresar como Invitado</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+          <div class="text-center mt-6">
+            <p class="text-gray-500 text-xs">
+              © 2026 Flax Technologies • Sistema de Gestión de Energía Inteligente
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- APP DASHBOARD (Hidden by default) -->
+      <div id="dashboard" class="hidden flex-col flex-grow">
+        
+        <!-- HEADER / NAVBAR -->
+        <nav class="sticky top-0 z-40 bg-[#07111f]/80 backdrop-blur-md border-b border-white/5 py-4 px-6 md:px-12 flex justify-between items-center">
+          <div class="flex items-center gap-4">
+            <!-- Animated Eye in Nav -->
+            <div id="nav-eye" class="w-16 h-8 bg-white rounded-full relative overflow-hidden border-[3px] border-[#00cfff] shadow-[0_0_15px_rgba(0,207,255,0.3)] transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,207,255,0.7)] cursor-pointer">
+              <!-- Eye lids for blink -->
+              <div id="nav-eyelid-top" class="absolute top-0 left-0 w-full h-0 bg-[#07111f] z-20 transition-all duration-150 origin-top"></div>
+              <div id="nav-eyelid-bottom" class="absolute bottom-0 left-0 w-full h-0 bg-[#07111f] z-20 transition-all duration-150 origin-bottom"></div>
+              
+              <div id="nav-iris" class="w-5.5 h-5.5 rounded-full bg-[radial-gradient(circle,_#7dd3fc,_#0284c7)] absolute top-0.5 left-4.5 flex items-center justify-center transition-all duration-100">
+                <div class="w-2.5 h-2.5 rounded-full bg-black"></div>
+              </div>
+            </div>
+
+            <div>
+              <h1 class="text-2xl font-black text-[#00cfff] tracking-tight flex items-center gap-2">
+                Flax <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#00cfff]/10 text-[#00cfff] border border-[#00cfff]/20 font-mono font-medium uppercase tracking-wider">Aulas v2.1</span>
+              </h1>
+              <p class="text-[9px] text-gray-400 font-mono tracking-widest uppercase">Smart Control Hub</p>
+            </div>
+          </div>
+
+          <!-- User session details -->
+          <div class="flex items-center gap-4">
+            <div class="hidden md:flex items-center gap-3 bg-[#0f172a] border border-white/5 pl-3 pr-4 py-1.5 rounded-2xl">
+              <img 
+                id="user-avatar"
+                src="" 
+                alt="Avatar" 
+                class="w-8 h-8 rounded-xl object-cover border border-[#00cfff]/30"
+              />
+              <div class="text-left">
+                <span id="user-name" class="text-xs font-bold text-white block leading-tight">Cargando...</span>
+                <span id="user-role" class="text-[10px] text-[#00cfff] font-mono leading-none block">Cargando...</span>
+              </div>
+            </div>
+
+            <button
+              id="logout-btn"
+              class="p-3 bg-[#0f172a] hover:bg-red-950/30 border border-white/5 hover:border-red-500/20 text-gray-400 hover:text-red-400 rounded-2xl transition-all cursor-pointer group"
+              title="Cerrar Sesión"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-0.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </nav>
+
+        <!-- DASHBOARD BODY CONTAINER -->
+        <main class="flex-grow p-6 md:p-10 max-w-7xl mx-auto w-full z-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <!-- LEFT & CENTER COLUMNS (Classrooms list, Switch, Device Grid) -->
+          <div class="lg:col-span-2 space-y-8">
+            
+            <!-- Classroom Panel Selector -->
+            <div class="bg-[#0f172a] rounded-3xl p-6 md:p-8 border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.3)] relative overflow-hidden">
+              <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#00cfff] to-[#0284c7]"></div>
+              
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                  <span class="text-[10px] font-mono text-[#00cfff] uppercase tracking-widest block">CONECTADO AL SISTEMA DE EDIFICIOS</span>
+                  <h2 id="welcome-text" class="text-2xl md:text-3xl font-extrabold text-white tracking-tight mt-1">
+                    Bienvenido, ...
+                  </h2>
+                  <p class="text-sm text-gray-400 mt-1">
+                    Monitorea y regula el consumo de energía en tiempo real.
+                  </p>
+                </div>
+
+                <button
+                  id="open-add-device-modal-btn"
+                  class="self-start md:self-auto bg-[#00cfff]/10 hover:bg-[#00cfff] text-[#00cfff] hover:text-[#07111f] border border-[#00cfff]/30 hover:border-transparent font-bold px-5 py-3 rounded-2xl transition-all duration-300 flex items-center gap-2 shadow-[0_4px_15px_rgba(0,207,255,0.05)] cursor-pointer text-sm"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>Vincular Dispositivo</span>
+                </button>
+              </div>
+
+              <!-- Classroom Tabs Row -->
+              <div class="mt-8 border-t border-white/5 pt-6">
+                <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest block mb-3">SELECCIONAR AULA DE TRABAJO</span>
+                <div id="classroom-tabs" class="flex flex-wrap gap-2.5">
+                  <!-- Rendered via JavaScript -->
+                </div>
+              </div>
+            </div>
+
+            <!-- CLASSROOM OVERVIEW (Flax Master Switch + Indicators) -->
+            <div class="bg-[#0f172a] rounded-3xl p-6 border border-white/10 shadow-[0_10px_25px_rgba(0,0,0,0.2)]">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                
+                <!-- Quick stats -->
+                <div class="grid grid-cols-3 gap-4 md:gap-6 flex-grow">
+                  <div class="space-y-1">
+                    <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest block">Dispositivos</span>
+                    <div class="flex items-baseline gap-1">
+                      <span id="stat-active-devices" class="text-2xl font-black text-white">0</span>
+                      <span id="stat-total-devices" class="text-xs text-gray-500">/ 0</span>
+                    </div>
+                    <span class="text-[10px] font-medium text-emerald-400 block">Enlazados</span>
+                  </div>
+
+                  <div class="space-y-1">
+                    <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest block">Consumo</span>
+                    <div class="flex items-baseline gap-1">
+                      <span id="stat-power-value" class="text-2xl font-black text-[#00cfff]">0</span>
+                      <span id="stat-power-unit" class="text-xs text-gray-500">W</span>
+                    </div>
+                    <span class="text-[10px] font-medium text-gray-400 block">En Vivo</span>
+                  </div>
+
+                  <div class="space-y-1">
+                    <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest block">Prom. Temp</span>
+                    <div class="flex items-baseline gap-1">
+                      <span id="stat-avg-temp" class="text-2xl font-black text-white">0</span>
+                      <span class="text-xs text-gray-500">°C</span>
+                    </div>
+                    <span id="stat-temp-label" class="text-[10px] font-medium text-emerald-400 block">Normal</span>
+                  </div>
+                </div>
+
+                <!-- FLAX MASTER SWITCH PANEL -->
+                <div class="bg-[#07111f] rounded-2xl p-4.5 border border-white/5 flex items-center justify-between gap-6 min-w-full md:min-w-[280px]">
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-1.5">
+                      <div id="master-switch-led" class="w-2 h-2 rounded-full bg-gray-600"></div>
+                      <span class="text-xs font-extrabold text-white font-mono">FLAX SWITCH</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400 max-w-[135px] leading-tight">
+                      Apaga múltiples equipos con un solo toque.
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <!-- Turn All On button for simulation/demo -->
+                    <button
+                      id="master-on-btn"
+                      class="p-2.5 bg-white/5 hover:bg-[#00ff88]/10 text-gray-400 hover:text-[#00ff88] rounded-xl border border-white/5 transition-colors cursor-pointer"
+                      title="Sincronizar y Encender Todo"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                    </button>
+
+                    <!-- Main Switch Button -->
+                    <button
+                      id="master-off-btn"
+                      class="px-4 py-2.5 rounded-xl text-xs font-bold font-mono tracking-wider transition-all duration-300 flex items-center gap-1.5 cursor-pointer bg-gray-800 text-gray-500 cursor-not-allowed"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+                      <span>APAGAR</span>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Low Battery Alert Banner -->
+              <div id="low-battery-alert" class="hidden mt-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl p-3.5 flex items-center justify-between text-xs text-amber-300">
+                <div class="flex items-center gap-2.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400 shrink-0"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span id="low-battery-alert-text">Dispositivo con batería baja.</span>
+                </div>
+                <span class="hidden md:inline text-[9px] font-mono uppercase bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">
+                  Atención requerida
+                </span>
+              </div>
+            </div>
+
+            <!-- CLASSROOM DEVICES GRID -->
+            <div>
+              <div class="flex justify-between items-center mb-5">
+                <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#00cfff]"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                  <span id="devices-grid-title">Dispositivos en Aula</span>
+                </h3>
+                <span class="text-[10px] text-gray-400 font-mono">
+                  Sincronizado vía Flax Mesh Network
+                </span>
+              </div>
+
+              <!-- Devices Grid Container -->
+              <div id="devices-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Rendered dynamically via JS -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN (Consumption chart & Activity log console) -->
+          <div class="space-y-8 lg:col-span-1">
+            
+            <!-- REAL-TIME ENERGY CHART -->
+            <div class="bg-[#0f172a] rounded-3xl p-6 border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.3)] relative overflow-hidden flex flex-col h-full justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <div>
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#00cfff]"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                      Consumo de Energía
+                    </h3>
+                    <p id="chart-classroom-sub" class="text-xs text-gray-400 mt-0.5">Historial por horas</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-[#00cfff]/10 px-3 py-1 rounded-xl text-xs font-mono text-[#00cfff] border border-[#00cfff]/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span id="chart-live-value">0.00 kW en vivo</span>
+                  </div>
+                </div>
+
+                <!-- Dynamic metrics -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                  <div class="bg-[#07111f]/60 rounded-2xl p-3 border border-white/5">
+                    <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest block">Proyección Hoy</span>
+                    <span class="text-xl font-bold text-[#7dd3fc] mt-1 block">8.42 <span class="text-xs font-normal text-gray-400">kWh</span></span>
+                  </div>
+                  <div class="bg-[#07111f]/60 rounded-2xl p-3 border border-white/5">
+                    <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest block">Eficiencia Flax</span>
+                    <span id="chart-efficiency-value" class="text-xl font-bold text-[#00ff88] mt-1 block flex items-center gap-1">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                      +32%
+                    </span>
+                  </div>
+                </div>
+
+                <!-- SVG/HTML Dynamic Bar Chart Container -->
+                <div id="chart-bars-container" class="h-44 flex items-end justify-between gap-2.5 px-1 relative">
+                  <!-- Y-axis helper lines -->
+                  <div class="absolute top-0 left-0 w-full h-full flex flex-col justify-between pointer-events-none opacity-10">
+                    <div class="border-b border-white w-full h-0"></div>
+                    <div class="border-b border-white w-full h-0"></div>
+                    <div class="border-b border-white w-full h-0"></div>
+                    <div class="border-b border-white w-full h-0"></div>
+                  </div>
+
+                  <!-- Dynamic Bars Rendered via JS -->
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-500">
+                <span class="flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Actualizado hace 2 min
+                </span>
+                <span class="font-mono text-[9px] uppercase tracking-wider text-[#00cfff]/70 bg-[#00cfff]/5 px-2 py-0.5 rounded-md font-semibold">
+                  Modo Flax Activo
+                </span>
+              </div>
+            </div>
+
+            <!-- ACTIVITY TERMINAL LOG -->
+            <div class="bg-[#0f172a] rounded-3xl p-6 border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.3)] flex flex-col h-full justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#00cfff]"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    <h3 class="text-lg font-bold text-white">Registro de Actividad</h3>
+                  </div>
+                  <button
+                    id="clear-logs-btn"
+                    class="text-[9px] text-gray-500 hover:text-red-400 font-mono transition-colors border border-white/5 hover:border-red-500/20 bg-white/5 hover:bg-red-950/20 px-2 py-1 rounded-md cursor-pointer"
+                  >
+                    LIMPIAR HISTORIAL
+                  </button>
+                </div>
+
+                <!-- Logs console scroll list -->
+                <div id="logs-container" class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-white/5 text-center">
+                <p class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                  Simulador IoT integrado • En línea
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </main>
+
+        <!-- DASHBOARD FOOTER -->
+        <footer class="mt-12 py-8 border-t border-white/5 bg-[#07111f]/60 text-center text-xs text-gray-500">
+          <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+              <!-- Inline eye-mini decorative logo -->
+              <div class="w-8 h-4 bg-white rounded-full border border-[#00cfff] relative overflow-hidden flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-gradient-to-r from-[#7dd3fc] to-[#0284c7] absolute"></div>
+              </div>
+              <span class="font-semibold text-gray-400">Flax Technologies © 2026</span>
+            </div>
+            <p class="text-gray-500">
+              Simulador Inteligente de Gestión de Energía Aulica • Diseñado con eficiencia y precisión técnica.
+            </p>
+          </div>
+        </footer>
+
+      </div>
+
+    </div>
+
+    <!-- MODAL: VINCULAR NUEVO DISPOSITIVO -->
+    <div id="device-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+      <!-- Backdrop -->
+      <div id="modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer"></div>
+
+      <!-- Modal Body -->
+      <div class="bg-[#0f172a] border border-white/10 rounded-3xl w-full max-w-lg p-6 md:p-8 relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-10 scale-95 opacity-0 transition-all duration-300 transform" id="modal-body">
+        <!-- Brand glow line -->
+        <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#00cfff] to-[#0284c7]"></div>
+
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-[#00cfff]"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Vincular Nuevo Dispositivo
+          </h3>
+          <button
+            id="close-modal-btn"
+            class="p-1.5 hover:bg-white/5 rounded-xl border border-transparent hover:border-white/5 transition-all text-gray-400 hover:text-white cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <form id="add-device-form" class="space-y-5">
+          <div>
+            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Nombre del Dispositivo</label>
+            <input
+              type="text"
+              id="new-device-name"
+              required
+              placeholder="ej. Proyector Epson 101B, Chromebook Alumno 3"
+              class="w-full bg-[#07111f] border border-white/10 rounded-2xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#00cfff] focus:ring-1 focus:ring-[#00cfff] transition-all text-sm"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Tipo de Dispositivo</label>
+              <select
+                id="new-device-type"
+                class="w-full bg-[#07111f] border border-white/10 rounded-2xl py-3 px-3 text-white focus:outline-none focus:border-[#00cfff] transition-all text-sm cursor-pointer"
+              >
+                <option value="laptop">💻 Laptop</option>
+                <option value="proyector">📹 Proyector</option>
+                <option value="ventilador">🌬️ Ventilador</option>
+                <option value="luces">💡 Luces LED</option>
+                <option value="aire_acondicionado">❄️ Aire Acondic.</option>
+                <option value="smartboard">📺 Panel Interactivo</option>
+                <option value="bocinas">🔊 Sistema de Sonido</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Alimentación</label>
+              <div class="flex bg-[#07111f] p-1 rounded-2xl border border-white/10 h-11">
+                <button
+                  type="button"
+                  id="power-source-ac"
+                  class="flex-1 rounded-xl text-xs font-semibold transition-all bg-[#00cfff] text-[#07111f]"
+                >
+                  Red AC (Fijo)
+                </button>
+                <button
+                  type="button"
+                  id="power-source-battery"
+                  class="flex-1 rounded-xl text-xs font-semibold transition-all text-gray-400"
+                >
+                  Batería (Móvil)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Battery slider initial level (hidden when AC selected) -->
+          <div id="battery-level-container" class="hidden space-y-2">
+            <div class="flex justify-between items-center text-xs text-gray-400 font-mono">
+              <span>NIVEL INICIAL DE BATERÍA</span>
+              <span id="battery-level-label" class="text-[#00cfff] font-bold">100%</span>
+            </div>
+            <input
+              type="range"
+              id="new-device-battery-level"
+              min="5"
+              max="100"
+              value="100"
+              class="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[#00cfff]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Descripción Breve (Opcional)</label>
+            <textarea
+              id="new-device-desc"
+              rows="2"
+              placeholder="ej. Ubicado en el techo del fondo del aula para proyecciones secundarias."
+              class="w-full bg-[#07111f] border border-white/10 rounded-2xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#00cfff] focus:ring-1 focus:ring-[#00cfff] transition-all text-sm resize-none"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 flex gap-3">
+            <button
+              type="button"
+              id="cancel-modal-btn"
+              class="flex-1 bg-white/5 hover:bg-white/10 border border-white/5 font-semibold py-3 px-4 rounded-2xl text-sm text-gray-300 hover:text-white transition-all cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="flex-1 bg-[#00cfff] text-[#07111f] font-bold py-3 px-4 rounded-2xl text-sm transition-all hover:bg-[#00b0d9] shadow-[0_4px_15px_rgba(0,207,255,0.2)] cursor-pointer"
+            >
+              Vincular Dispositivo
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MAIN SCRIPT ENTRY -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
